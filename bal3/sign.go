@@ -22,6 +22,18 @@ func signCanonize(sign int) int {
 
 //------------------------------------------------------------------------------
 
+// func tryteHighestNonZeroTrit[Tryte GenericTryte](n int, x Tryte) (int, Trit, bool) {
+// 	for i := range backward(n) {
+// 		t := getTrit(x, i)
+// 		if t != 0 {
+// 			return i, t, true
+// 		}
+// 	}
+// 	return 0, 0, false
+// }
+
+//------------------------------------------------------------------------------
+
 //           /
 //           | -1: x < 0
 // sign(x) = |  0: x = 0
@@ -43,8 +55,8 @@ func tryteSign[Tryte GenericTryte](n int, x Tryte) int {
 func tryteSetSign[Tryte GenericTryte](n int, x Tryte, sign int) (Tryte, bool) {
 
 	var (
-		haveSign    int
-		indexOfSign int = -1
+		haveSign int
+		index    int = -1
 
 		wantSign = signCanonize(sign)
 	)
@@ -52,7 +64,7 @@ func tryteSetSign[Tryte GenericTryte](n int, x Tryte, sign int) (Tryte, bool) {
 	for i := range backward(n) {
 		haveSign = tritSign(getTrit(x, i))
 		if haveSign != 0 {
-			indexOfSign = i
+			index = i
 			break
 		}
 	}
@@ -62,7 +74,7 @@ func tryteSetSign[Tryte GenericTryte](n int, x Tryte, sign int) (Tryte, bool) {
 	}
 
 	if wantSign == 0 {
-		return tryteSetAllTrits[Tryte](n, 0), true // Zeroing always succeeds and sets trits to zero
+		return tryteSetAllTrits[Tryte](index+1, 0), true // Zeroing always succeeds and sets trits to zero
 		// return x, false
 	}
 
@@ -70,7 +82,7 @@ func tryteSetSign[Tryte GenericTryte](n int, x Tryte, sign int) (Tryte, bool) {
 		return x, true
 	}
 
-	for i := range backward(indexOfSign + 1) {
+	for i := range backward(index + 1) {
 		t := getTrit(x, i)
 		t = tritInverse(t)
 		x = setTrit(x, i, t)

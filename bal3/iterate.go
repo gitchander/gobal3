@@ -30,6 +30,18 @@ func backward(n int) iter.Seq[int] {
 	}
 }
 
+func backwardTrits[Tryte GenericTryte](n int, x Tryte) iter.Seq2[int, Trit] {
+	return func(yield func(int, Trit) bool) {
+		for i := n; i > 0; {
+			i--
+
+			if !(yield(i, getTrit(x, i))) {
+				return
+			}
+		}
+	}
+}
+
 func _() {
 	for i := range forward(5) {
 		_ = i

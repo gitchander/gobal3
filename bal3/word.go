@@ -7,4 +7,4 @@ const (
 
 type word uint64
 
-var tcWord = MakeTryteCore[Tryte4](4)
+//var tcWord = MakeTryteCore[Tryte4](4)
